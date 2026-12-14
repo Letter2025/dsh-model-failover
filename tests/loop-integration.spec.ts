@@ -19,7 +19,7 @@ async function harness(config: Partial<ModelFailoverConfig>): Promise<Context> {
   await mountAgentLoopTestDependencies(ctx)
   // The 0.1.7 testkit already owns `sessionProjections`; mounting it again
   // would be a duplicate registration.
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   await ctx.plugin(ModelFailover, config as ModelFailoverConfig)
   return ctx
 }
